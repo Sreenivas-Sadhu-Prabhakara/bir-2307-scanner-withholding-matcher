@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>BIR Form 2307 scanner, withholding matcher and SAWT builder · Open MSME</title>
+<meta name="description" content="Free offline Android and iOS app for Philippine businesses: photograph the 2307s your customers gave you, let on-device OCR pull the payor TIN, period, ATC and tax withheld, reconcile the total against your booked income, and export a filing-ready SAWT as CSV and DAT. Nothing leaves the phone.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="BIR Form 2307 scanner, withholding matcher and SAWT builder">
+<meta property="og:description" content="Photograph a stack of 2307s, check each reading against the paper, reconcile it with your books, and build the SAWT. On-device OCR, integer centavos, no account.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<script src="assets/theme-init.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <span class="dot"></span>
+      <b>Open MSME</b>
+      <span class="tag">2307 &rarr; SAWT</span>
+    </a>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" data-themer type="button">Theme</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">Tax &amp; compliance &middot; Philippines</div>
+      <h1>2307 scanner, withholding matcher and SAWT builder</h1>
+      <p class="lede">A drawer full of BIR Form 2307 certificates is money you have already paid in tax &mdash; but only if every one of them is captured, agrees with your books, and reaches the BIR on a SAWT. This app photographs the stack, reads each certificate on the phone, reconciles the totals against your own income listing, and writes the SAWT as a CSV you can read and a DAT you can validate.</p>
+      <div class="who">
+        <span class="pill">Bookkeepers, accountants, contractors, agencies and professionals</span>
+        <span class="pill reg">BIR Form 2307</span>
+        <span class="pill reg">SAWT</span>
+        <span class="pill reg">On-device only</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="card">
+      <div class="prose">
+        <h2>What it does</h2>
+        <p>Four jobs, in the order a bookkeeper actually does them.</p>
+        <p><strong>1. Capture.</strong> Photograph a 2307 with the phone camera, pick a photo from the gallery, paste text, or type a certificate in by hand. On Android and iOS the photo is read by the phone&rsquo;s own on-device text recogniser &mdash; no image and no text ever leaves the device. Because a recogniser returns a form cell by cell, the app first puts the fragments back into rows by their vertical position, so an ATC and its two amounts land on one line again, and only then looks for the payor TIN, the payee TIN, the period, and each Part III line: ATC, income payment, tax withheld.</p>
+        <p><strong>2. Confirm.</strong> A reading is a <em>draft</em>. The app lists what it was unsure of, shows you the raw text it worked from, and marks nothing as confirmed by itself. Only a certificate a person has confirmed against the paper counts towards the match or the SAWT. It also checks the arithmetic while you look: whether the payee TIN is really yours, whether the period falls inside the return period, whether the ATC has the right shape, and whether the tax withheld divided by the income payment lands on one of the rates in your own editable list.</p>
+        <p><strong>3. Match.</strong> Import your sales or income listing as a CSV (date, customer TIN, amount, and optionally name and reference) and the app reconciles it customer by customer. Certificates with no booked income, certificates that show <em>more</em> income than the books, books that show more than the certificates, and customers who were billed but gave no certificate &mdash; each is named, with the peso difference, worst first. It also puts a figure on the <strong>credit at risk</strong>: the slice of withholding tax that rests on income your own books do not show.</p>
+        <p><strong>4. Build the SAWT.</strong> Confirmed certificates are grouped into one row per payor branch and ATC, numbered, totalled, and written out two ways: a CSV with the schedule and its control totals for a person to read, and a DAT with a header, detail and control record for the BIR&rsquo;s Alphalist Data Entry &amp; Validation Module. If anything is missing &mdash; your own TIN, your registered name, your RDO code &mdash; the app says so and refuses to write a file rather than write a wrong one.</p>
+
+        <h2>Who it&rsquo;s for</h2>
+        <p>Businesses on the receiving end of creditable withholding tax: contractors, agencies, consultants, professionals, suppliers to government and to large corporates &mdash; and the bookkeepers and accountants who file for them. Anyone who, at the end of a quarter, has a pile of 2307s and a deadline.</p>
+
+        <h2>A worked example</h2>
+        <p>Mabini Design Studio Inc, TIN <code>987-654-321-0000</code>, RDO <code>050</code>, filing <strong>1701Q</strong> for the quarter <strong>01/01/2026 &ndash; 03/31/2026</strong>. Three confirmed certificates come in:</p>
+        <table class="breakdown">
+          <thead><tr><th>Payor</th><th>Payor TIN</th><th>ATC as printed</th><th class="num">Income payment</th><th class="num">Tax withheld</th><th class="num">Implied rate</th></tr></thead>
+          <tbody>
+            <tr><td>Metro Builders Inc</td><td>123-456-789-0000</td><td>WC158</td><td class="num">250,000.00</td><td class="num">5,000.00</td><td class="num">2.00%</td></tr>
+            <tr><td>Metro Builders Inc</td><td>123-456-789-0000</td><td>WC158</td><td class="num">100,000.00</td><td class="num">2,000.00</td><td class="num">2.00%</td></tr>
+            <tr><td>Sunrise Media Corp</td><td>222-333-444-0000</td><td>WI152</td><td class="num">80,000.00</td><td class="num">8,000.00</td><td class="num">10.00%</td></tr>
+            <tr class="total"><td>Total</td><td></td><td></td><td class="num">430,000.00</td><td class="num">15,000.00</td><td class="num"></td></tr>
+          </tbody>
+        </table>
+        <p>The income listing for the same quarter is three CSV rows: 350,000.00 billed to Metro Builders, 60,000.00 to Sunrise Media, 40,000.00 to a Quiet Client Co that never sent a certificate. The reconciliation reads:</p>
+        <table class="breakdown">
+          <thead><tr><th>Customer</th><th>Status</th><th class="num">Certificates</th><th class="num">Books</th><th class="num">Difference</th><th class="num">Credit at risk</th></tr></thead>
+          <tbody>
+            <tr><td>Sunrise Media Corp</td><td>Certificates over books</td><td class="num">80,000.00</td><td class="num">60,000.00</td><td class="num">20,000.00</td><td class="num">2,000.00</td></tr>
+            <tr><td>Quiet Client Co</td><td>Booked, no certificate</td><td class="num">0.00</td><td class="num">40,000.00</td><td class="num neg">-40,000.00</td><td class="num">0.00</td></tr>
+            <tr><td>Metro Builders Inc</td><td>Matched</td><td class="num">350,000.00</td><td class="num">350,000.00</td><td class="num">0.00</td><td class="num">0.00</td></tr>
+          </tbody>
+        </table>
+        <p>Two things to act on, both concrete. Sunrise Media&rsquo;s certificate covers 20,000.00 of income the books do not show &mdash; a quarter of that certificate &mdash; so <strong>2,000.00 of the 8,000.00 credit rests on unbooked income</strong>: either an invoice is missing from the books, or the certificate is wrong. And Quiet Client Co was billed 40,000.00 with no 2307 to show for it, which is a certificate to chase before filing.</p>
+        <p>The two Metro Builders certificates share a payor branch and an ATC, so they become one SAWT row:</p>
+<pre><code>SAWT for BIR Form,1701Q
+Taxpayer TIN,987-654-321-0000
+Taxpayer name,MABINI DESIGN STUDIO INC
+Return period,01/01/2026 – 03/31/2026
+
+Seq,Payor TIN,Branch,Payor name,ATC,Nature of income payment,Income payment,Rate %,Tax withheld
+1,123456789,0000,METRO BUILDERS INC,WC158,Services,350000.00,2.00,7000.00
+2,222333444,0000,SUNRISE MEDIA CORP,WI152,Services,80000.00,10.00,8000.00
+,,,TOTAL,,,430000.00,,15000.00</code></pre>
+        <p>and the DAT, saved as <code>98765432100000320261701Q.DAT</code>:</p>
+<pre><code>HSAWT,H1701Q,987654321,0000,"MABINI DESIGN STUDIO INC","","","",03/2026,050
+DSAWT,D1701Q,1,123456789,0000,"METRO BUILDERS INC","","","",03/2026,,WC158,2.00,350000.00,7000.00
+DSAWT,D1701Q,2,222333444,0000,"SUNRISE MEDIA CORP","","","",03/2026,,WI152,10.00,80000.00,8000.00
+CSAWT,C1701Q,987654321,0000,03/2026,430000.00,15000.00</code></pre>
+        <p class="note"><strong>The ATC codes above are example strings, printed as they would appear on a certificate.</strong> This app ships no ATC table and makes no claim about which ATC or which rate applies to your income. It checks that the ATC has the published <em>shape</em> (W, then I/C/V/B, then three digits) and that the amounts are arithmetically consistent &mdash; nothing more. Take the code from your own certificate, and check the current BIR issuances for the rate.</p>
+
+        <h2>How it works</h2>
+        <ol class="steps">
+          <li>Fill in Settings once: your TIN and branch, your registered name (or last, first and middle name if you are an individual), your RDO code, the return you are filing, and the quarter or year it covers.</li>
+          <li>Capture each 2307 &mdash; camera, gallery, pasted text, or typed by hand.</li>
+          <li>Read the draft against the paper, fix anything wrong, and tap confirm. The app shows every doubt it has and every certificate that looks like the same paper captured twice.</li>
+          <li>Import your income listing as a CSV. Rows it cannot read are reported by line number and left out, never guessed at.</li>
+          <li>Read the match. Chase the missing certificates and the unbooked income before you file.</li>
+          <li>Share the DAT and the CSV &mdash; to yourself, to your accountant, to the machine running the BIR validation module.</li>
+        </ol>
+
+        <h2>Build &amp; run</h2>
+        <p>Flutter 3.41 or newer with Dart 3.12. The app is built for Android and iOS; the camera path needs a real phone.</p>
+<pre><code>git clone https://github.com/Sreenivas-Sadhu-Prabhakara/bir-2307-scanner-withholding-matcher.git
+cd bir-2307-scanner-withholding-matcher
+
+flutter pub get
+flutter run                 # on a connected phone or emulator
+
+flutter test                # every rule: OCR parsing, checks, match, SAWT, DAT
+flutter analyze
+dart format --output=none --set-exit-if-changed .
+
+flutter build apk --release # Android</code></pre>
+        <p>The app asks for the camera the first time you photograph a certificate. Refuse it, or run somewhere with no on-device recogniser, and the capture buttons fall back to pasting or typing the certificate &mdash; never a dead end.</p>
+
+        <h2>What it stores</h2>
+        <p>One JSON document on the device, holding your certificates and your settings, written through <code>shared_preferences</code>. The photograph itself is not kept: it is read and discarded, and only the text and the figures you confirm are saved.</p>
+        <p>There is no account, no server, no sync and no analytics, and the app makes no network calls of its own. Because the work lives on one device, export the CSV as you go &mdash; that is your only backup.</p>
+      </div>
+
+      <h2>Features</h2>
+      <div class="featgrid">
+        <div class="feat">
+          <h3>On-device OCR, rows rebuilt</h3>
+          <p>Text fragments are grouped back into rows by vertical position before parsing, so a Part III line&rsquo;s ATC and its two amounts are read together instead of as three stray columns.</p>
+        </div>
+        <div class="feat">
+          <h3>Nothing counts unconfirmed</h3>
+          <p>A reading is a draft with its doubts listed and the raw text kept beside it. Only certificates a person confirmed reach the match or the SAWT.</p>
+        </div>
+        <div class="feat">
+          <h3>Errors that keep a certificate out</h3>
+          <p>A payee TIN that is not yours, a payor TIN that is yours, a period outside the return, a malformed ATC, tax that is not less than income &mdash; each is an error with a plain-English reason, and the certificate is excluded by name.</p>
+        </div>
+        <div class="feat">
+          <h3>Rate arithmetic you control</h3>
+          <p>Withheld &divide; income is checked against a list of rates you can edit, in integer arithmetic, to the peso. Off the list is a warning naming the implied rate &mdash; never a silent correction.</p>
+        </div>
+        <div class="feat">
+          <h3>Reconciliation against your books</h3>
+          <p>Your income CSV, matched customer by customer, worst first, with the peso difference and the credit at risk on income the books do not show.</p>
+        </div>
+        <div class="feat">
+          <h3>SAWT as CSV and DAT</h3>
+          <p>One row per payor branch and ATC, numbered and totalled; a CSV for people and a header / detail / control DAT for the BIR validation module, with the BIR&rsquo;s file-name convention.</p>
+        </div>
+        <div class="feat">
+          <h3>Names the DAT can carry</h3>
+          <p>Upper-cased, &Ntilde; written as N, commas and quotes dropped. Anything left that is not plain ASCII is named and sent back to a person to retype, not guessed at.</p>
+        </div>
+        <div class="feat">
+          <h3>Duplicates spotted</h3>
+          <p>Two captures with the same payor, period and line amounts are flagged as the same paper photographed twice &mdash; the easiest way to overstate a credit.</p>
+        </div>
+        <div class="feat">
+          <h3>Whole centavos, never floats</h3>
+          <p>Every amount is an integer number of centavos from parsing to export, so a long quarter cannot drift by a fraction of a centavo.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <p><strong>What this app does not do.</strong> It is <strong>not a filing tool</strong>. It does not connect to eFPS or eBIRForms, does not submit anything, and does not compute your income tax, VAT or percentage tax. It prepares an attachment and hands it to you; you attach and file it yourself, by whatever channel the BIR requires of you.</p>
+        <p><strong>Always run the DAT through the BIR&rsquo;s own Alphalist Data Entry &amp; Validation Module before submitting it.</strong> The record layout here is the app&rsquo;s best reading of the SAWT schedule, written in one place in the source so it can be corrected in one place. The module, not this app, is the authority on whether a file will be accepted.</p>
+        <p><strong>It ships no ATC table and no rate table.</strong> ATC codes come from your certificate; the accepted rates are a short editable list that you should check against current BIR issuances, as are the return forms offered, the branch-code width in the DAT and the matching tolerance. Where this app could not state a rule with confidence, it made it a parameter you can edit rather than a number baked in.</p>
+        <p><strong>It does not recognise text itself.</strong> On Android and iOS it asks the phone&rsquo;s own on-device recogniser. A crooked, creased, shadowed, faxed or handwritten 2307 will be read badly, and the parser is a documented set of rules rather than a model &mdash; which is the whole reason a person confirms every certificate before it counts.</p>
+        <p><strong>It compares, it does not post.</strong> The match tells you where the certificates and the books disagree; it does not write to your books, does not know about VAT-inclusive versus net amounts beyond the figure you give it, and treats each customer TIN as one customer. Fixing a disagreement is accounting work for a person.</p>
+        <p>No cloud, no sync, no multi-user: the work lives on one device, and the CSV export is the only backup. This is not professional tax advice.</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME &middot; open-source tool for MSMEs in India &amp; the Philippines &middot; MIT</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>

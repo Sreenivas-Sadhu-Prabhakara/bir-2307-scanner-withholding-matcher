@@ -1,0 +1,35 @@
+{
+    "name": "2307 to SAWT",
+    "short_name": "2307 SAWT",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#1E40AF",
+    "theme_color": "#1E40AF",
+    "description": "Read BIR Form 2307 certificates, match them to booked income and build the SAWT. Offline, on-device, no account.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

@@ -1,0 +1,39 @@
+name: sawt2307
+description: "Read BIR Form 2307 certificates, match them to booked income and build the SAWT. Offline, on-device, no account."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.12.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Each of these does something the app cannot do itself; see the README.
+  google_mlkit_text_recognition: ^1.0.3 # reads the photo's text, on the device
+  image_picker: ^1.2.4                  # camera / gallery photo of the 2307
+  shared_preferences: ^2.5.6            # keeps the work on the device
+  share_plus: ^13.3.1                   # hands the DAT / CSV to the user's own apps
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+flutter:
+
+  uses-material-design: true
+
+  # Bundled so the web build never fetches a font from the network.
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fonts/Roboto-Regular.ttf
+        - asset: assets/fonts/Roboto-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Roboto-Bold.ttf
+          weight: 700
+
